@@ -22,16 +22,28 @@ const projectLinks = [
   { label: "ARTIMA Business & Lifestyle", href: "https://artima.md/" },
 ] as const;
 
-// ENSO's own pages (the three linked from enso.ro, 2026-11-25); the others
-// still lead to the contacts until their addresses are known
+// ENSO's own pages. Instagram, Facebook and YouTube are the three enso.ro
+// links to (2026-11-25); TikTok, X and LinkedIn come from the content team's
+// ClickUp task «De creat rețelele de socializare | ENSO» (2026-11-27). The
+// only TikTok there is, is ENSO Development Moldova's.
 const socialLinks: {
   name: string;
   icon: SocialIconName;
   className: string;
   href?: string;
 }[] = [
-  { name: "TikTok", icon: "tiktok", className: styles.tiktok },
-  { name: "X", icon: "x", className: styles.x },
+  {
+    name: "TikTok",
+    icon: "tiktok",
+    className: styles.tiktok,
+    href: "https://www.tiktok.com/@ensomoldova",
+  },
+  {
+    name: "X",
+    icon: "x",
+    className: styles.x,
+    href: "https://x.com/ensorealestate",
+  },
   {
     name: "Instagram",
     icon: "instagram",
@@ -50,7 +62,12 @@ const socialLinks: {
     className: styles.youtube,
     href: "https://www.youtube.com/@ensodevelopmentro",
   },
-  { name: "LinkedIn", icon: "linkedin", className: styles.linkedin },
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    className: styles.linkedin,
+    href: "https://www.linkedin.com/company/developmentenso/",
+  },
 ];
 
 export default function Footer({
