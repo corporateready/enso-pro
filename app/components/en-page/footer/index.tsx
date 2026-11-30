@@ -22,10 +22,11 @@ const projectLinks = [
   { label: "ARTIMA Business & Lifestyle", href: "#artima" },
 ] as const;
 
-// ENSO's own pages. Instagram, Facebook and YouTube are the three enso.ro
-// links to (2026-11-25); TikTok, X and LinkedIn come from the content team's
-// ClickUp task «De creat rețelele de socializare | ENSO» (2026-11-27). The
-// only TikTok there is, is ENSO Development Moldova's.
+// ENSO's own pages. Instagram and YouTube are the ones enso.ro links to
+// (2026-11-25); TikTok, X and LinkedIn come from the content team's ClickUp
+// task «De creat rețelele de socializare | ENSO» (2026-11-27). The only
+// TikTok there is, is ENSO Development Moldova's; Facebook is Moldova's too,
+// at the client's word (2026-11-30).
 const socialLinks: {
   name: string;
   icon: SocialIconName;
@@ -54,7 +55,7 @@ const socialLinks: {
     name: "Facebook",
     icon: "facebook",
     className: styles.facebook,
-    href: "https://www.facebook.com/profile.php?id=61580179168995",
+    href: "https://www.facebook.com/profile.php?id=61580334441185",
   },
   {
     name: "YouTube",
