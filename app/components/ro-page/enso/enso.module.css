@@ -151,12 +151,18 @@
     object-fit: contain;
   }
 
+  /* The first pill hugs its label and is never narrower than Figma's 162,
+     which is what the Romanian "Vezi prețurile" takes. At a fixed 162 the
+     Russian label, 22 longer, stuck 9 out of the pill (phone audit of
+     2026-12-01, item 1). */
   .featureOne {
     --pointer-left: 114rem;
 
     top: 262rem;
     left: 21rem;
-    width: 162rem;
+    width: max-content;
+    min-width: 162rem;
+    padding-right: 12rem;
   }
 
   .featureTwo {

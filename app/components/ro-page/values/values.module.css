@@ -64,11 +64,12 @@
   /* Right-aligned as on desktops, the client's call (Figma sets it from the
      left): the title top left, the text bottom right, each 16 from the
      screen's edge (the block is Figma's 394 wide, 4 past the screen). It
-     breaks at the commas, for an even rag: a line more than Figma's, so it
-     starts a line higher to end where it did. */
+     breaks at the commas, for an even rag, and the dash closes its line
+     instead of taking one (phone audit of 2026-12-01, item 3): six lines,
+     as many as Figma's, from where Figma's start. */
   .description {
     position: absolute;
-    top: 350.4rem;
+    top: 379rem;
     right: 20rem;
     width: 358rem;
     margin: 0;

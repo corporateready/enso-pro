@@ -267,6 +267,15 @@
     line-clamp: 4;
   }
 
+  /* Russian sets wider: "Archimatika: стратегическое" came out 0.3 wider
+     than the column's 208, which sent that title to a fifth line and cut
+     it (phone audit of 2026-12-01, item 5). Inter's own tracking for 15px
+     type, 0.14 a letter, brings the line in with 3 to spare; all thirteen
+     Russian titles then fit their four lines. */
+  .articleCard .articleCopy h3:lang(ru) {
+    letter-spacing: -0.009em;
+  }
+
   /* the phone card has no "read the article" line */
   .readArticle {
     display: none;

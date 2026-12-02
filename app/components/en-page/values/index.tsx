@@ -49,8 +49,16 @@ export default function Values() {
                 { br: undefined },
                 " can't be redrawn.",
                 { br: undefined },
-                "So we build as if we'll live here",
-                { br: undefined },
+                // with the dash this line is too long for a phone (347 of the
+                // 358 without it), so there it breaks in two
+                "So we build as if ",
+                { br: "inline-block sm:hidden" },
+                "we'll live here",
+                // a dash never starts a line (the client's rule of 2026-11-26):
+                // on phones it closes this one; desktops keep it on a line of
+                // its own, as Figma draws it (the client's word, 2026-12-01)
+                { nbsp: "sm:hidden" },
+                { br: "hidden sm:inline" },
                 "—",
                 { br: undefined },
                 "because for decades,",

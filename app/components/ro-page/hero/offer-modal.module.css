@@ -7,10 +7,11 @@
  * stands over the form), holds still and comes alive under the mouse. It
  * comes first when the dialog opens; then the title, the fields and the
  * button come in one after another. The title runs in two lines (three on a
- * phone), the close mark stands outside the card as it first did, and the
- * button, in the middle under the fields, takes its colour from the photo
- * beside it instead of black, with some depth and a light that runs over it
- * when the pointer comes on. One stylesheet for the three languages.
+ * phone, as Figma sets them), the close mark stands outside the card as it
+ * first did, and the button, in the middle under the fields, takes its
+ * colour from the photo beside it instead of black, with some depth and a
+ * light that runs over it when the pointer comes on. One stylesheet for the
+ * three languages.
  */
 
 @media screen and (max-width: 640px) {
@@ -19,8 +20,11 @@
     z-index: 1100;
     inset: 0;
     display: grid;
-    /* room over the card for the close mark */
-    padding: 72rem 12rem 24rem;
+    /* room over the card for the close mark; under the card, what it has
+       at its sides. Less than the 72 and 24 it was, by what the larger
+       title added to the card, so that the dialog still fits the 664 of
+       screen an iPhone leaves between Safari's bars */
+    padding: 58rem 12rem 12rem;
     overflow-y: auto;
     place-items: center;
     background: rgb(0 0 0 / 45%);
@@ -30,9 +34,12 @@
     animation: offer-overlay-in 300ms ease-out both;
   }
 
+  /* min-width: the card is as wide as the screen lets it be, whatever
+     its title's lines, which do not break, come to */
   .dialog {
     position: relative;
     width: 100%;
+    min-width: 0;
     border-radius: 20rem;
     color: #000;
     background: #fff;
@@ -63,8 +70,10 @@
     object-position: 50% 42%;
   }
 
+  /* the same air over the title, from the photo to its capitals, as under
+     it, from its last baseline to the first field: 27 */
   .body {
-    padding: 24rem 20rem 20rem;
+    padding: 22.32rem 20rem 20rem;
   }
 
   /* over the card's right corner, white on the dimmed page; a finger gets
@@ -98,17 +107,30 @@
     transform: rotate(-45deg);
   }
 
+  /* The title as Figma sets it (the client, 2026-12-02, after five
+     variants of ours: "take it from Figma"; frames "Mobile form" 1275:1333
+     and "EN Mobile form" 1095:3311): SemiBold capitals of one size, ranged
+     left, Figma's line height (1.21 of the size), and Figma's three lines,
+     "PRIMEȘTE INSTANT / PREZENTAREA PDF ȘI O / OFERTĂ ÎN CÂTEVA MINUTE" and
+     "GET YOUR INSTANT / PDF PRESENTATION AND / AN OFFER IN MINUTES". The
+     Russian, which Figma does not have, takes the same size in lines of its
+     own. A line breaks only where its component marks it. Figma's 26 over
+     its 348 of fields would be 24.4 over our 326, but our Inter is 1.2%
+     wider than Figma's and Figma's longest line runs 4 past the fields'
+     right edge: at 23.66 it ends 2 inside it, as its O starts 1.2 inside
+     the left one. */
   .title {
     margin: 0;
-    font-size: 20rem;
+    font-size: 23.66rem;
     font-weight: 600;
-    line-height: 24rem;
+    line-height: 28.63rem;
+    white-space: nowrap;
   }
 
   .form {
     display: grid;
     gap: 10rem;
-    margin-top: 20rem;
+    margin-top: 20.26rem;
   }
 
   .input,
@@ -276,13 +298,21 @@
     transform: rotate(-45deg);
   }
 
-  /* two lines in the three languages: the longest, the Russian second
-     line, is 610 of the 622; more room between the two (42, was 36) */
+  /* two lines in the three languages, of even length: the longest, the
+     Russian second line, is 610 of the 622; more room between the two (42,
+     was 36). A phone has its lines set (see the top), so this is the
+     desktop's alone: there it would undo the phone's nowrap */
   .title {
     margin: 0;
     font-size: 30rem;
     font-weight: 600;
     line-height: 42rem;
+    text-wrap: balance;
+  }
+
+  /* the breaks of the phone's lines */
+  .phoneBreak {
+    display: none;
   }
 
   .form {
@@ -357,13 +387,9 @@
   }
 }
 
-/* both screens */
-.title {
-  text-wrap: balance;
-}
-
-/* the phrase breaks only between its parts: "ȘI O" never hangs at a
-   line's end, the dash never starts one */
+/* on a desktop the phrase breaks only between its parts: "ȘI O" never
+   hangs at a line's end there, the dash never starts one. A phone breaks
+   it where the components mark, in Figma's lines */
 .title span {
   white-space: nowrap;
 }

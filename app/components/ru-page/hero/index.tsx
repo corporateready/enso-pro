@@ -137,6 +137,10 @@ const Index = ({ page }: HeroProps) => {
           lineHeight: "36.15rem",
           letterSpacing: "0rem",
         },
+        // the row is 342 wide, 24 from either edge of the screen like the text
+        // above it, and the two buttons share what their labels leave: 22.6
+        // on each side of a label (phone audit of 2026-12-01, item 2: at 185
+        // and 164 the second button ended 7 from the edge, on the next slide 4)
         actions: {
           flexWrap: "nowrap",
           gap: "10rem",
@@ -144,8 +148,8 @@ const Index = ({ page }: HeroProps) => {
         },
         primaryAction: {
           position: "relative",
-          width: "185rem",
-          minWidth: "185rem",
+          width: "180rem",
+          minWidth: "180rem",
           height: "47rem",
           padding: "0rem",
           borderRadius: "999rem",
@@ -154,8 +158,8 @@ const Index = ({ page }: HeroProps) => {
           lineHeight: "19rem",
         },
         secondaryAction: {
-          width: "164rem",
-          minWidth: "164rem",
+          width: "152rem",
+          minWidth: "152rem",
           height: "47rem",
           gap: "10rem",
           padding: "0rem",
@@ -217,15 +221,16 @@ const Index = ({ page }: HeroProps) => {
           lineHeight: "32.31rem",
           letterSpacing: "0rem",
         },
+        // same row as the first slide: it starts on the text's line (it sat
+        // 3 to the right of it until the phone audit of 2026-12-01)
         actions: {
           flexWrap: "nowrap",
           gap: "10rem",
           marginTop: "18.4rem",
-          marginLeft: "3rem",
         },
         primaryAction: {
-          width: "185rem",
-          minWidth: "185rem",
+          width: "180rem",
+          minWidth: "180rem",
           height: "47rem",
           padding: "0rem",
           borderRadius: "999rem",
@@ -234,8 +239,8 @@ const Index = ({ page }: HeroProps) => {
           lineHeight: "19rem",
         },
         secondaryAction: {
-          width: "164rem",
-          minWidth: "164rem",
+          width: "152rem",
+          minWidth: "152rem",
           height: "47rem",
           gap: "10rem",
           padding: "0rem",

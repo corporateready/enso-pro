@@ -358,6 +358,24 @@
   width: 126rem;
 }
 
+/* Two titles reached their picture (phone audit of 2026-12-01, item 4). A
+   card is 125 high whatever its title says, so the picture gives way: it
+   keeps the card's corner and is 8% smaller about it.
+   Russian "Квартальные платежи" ended 3 from the glass tile: 12 now, what
+   the English card has. Romanian "Fără bănci și costuri ascunse" ran into
+   the roof's slope: the roof, set 10 lower as well, now passes 16 under
+   the title's last letters (12 when the picture is at its largest).
+   The size is ours, not Figma's; the client saw it and kept it
+   (2026-12-01). */
+.secondRateVisual:lang(ru) {
+  width: 108rem;
+}
+
+.thirdRateVisual:lang(ro) {
+  bottom: -10rem;
+  width: 116rem;
+}
+
 .requestButton {
   display: flex;
   width: 358rem;

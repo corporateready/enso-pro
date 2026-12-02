@@ -106,10 +106,14 @@ export default function OfferModal({ photo, onClose }: OfferModalProps) {
 
         <div className={styles.body}>
           <h2 id="offer-modal-title-ru" className={styles.title}>
-            {/* the phrase breaks only between its parts, in lines of even
-                length (the dash never starts a line) */}
-            <span>PDF-ПРЕЗЕНТАЦИЯ —</span> <span>СРАЗУ,</span>{" "}
-            <span>ПРЕДЛОЖЕНИЕ</span> <span>ЗА НЕСКОЛЬКО МИНУТ</span>
+            {/* the phrase breaks only between its parts (the dash never
+                starts a line, "ЗА" never ends one): after the comma on a
+                desktop, in two lines; on a phone at the two breaks marked
+                here, in three lines, in the size of Figma's Romanian */}
+            <span>PDF-ПРЕЗЕНТАЦИЯ —</span>
+            <br className={styles.phoneBreak} /> <span>СРАЗУ,</span>{" "}
+            <span>ПРЕДЛОЖЕНИЕ</span>
+            <br className={styles.phoneBreak} /> <span>ЗА НЕСКОЛЬКО МИНУТ</span>
           </h2>
 
           <form className={styles.form} onSubmit={handleSubmit}>

@@ -216,11 +216,12 @@ const Index = ({ page }: HeroProps) => {
           lineHeight: "29rem",
           letterSpacing: "0rem",
         },
+        // same row as the first slide: it starts on the text's line (it sat
+        // 3 to the right of it until the phone audit of 2026-12-01)
         actions: {
           flexWrap: "nowrap",
           gap: "10rem",
           marginTop: "19.2rem",
-          marginLeft: "3rem",
         },
         primaryAction: {
           width: "167rem",

@@ -4,8 +4,15 @@ import { useEffect, useRef } from "react";
 
 import styles from "./reveal-lines.module.css";
 
-/** Text, or a line break (with the classes that show it only on some screens). */
-export type LinePiece = string | { br: string | undefined };
+/**
+ * Text, a line break, or a non-breaking space; the last two take the classes
+ * that show them only on some screens (so a line can end in one place on
+ * phones and in another on desktops).
+ */
+export type LinePiece =
+  | string
+  | { br: string | undefined }
+  | { nbsp: string };
 
 /*
  * Text that comes in a line at a time when the data-reveal-group around it
@@ -57,6 +64,12 @@ export default function RevealLines({
               </span>
             ),
           )
+        ) : // told apart by the space's key, which always has a value: a
+        // { br: undefined } arrives from a server component as {}, its key lost
+        "nbsp" in piece ? (
+          <span key={index} className={piece.nbsp}>
+            {"\u00a0"}
+          </span>
         ) : (
           <br key={index} className={piece.br} />
         ),

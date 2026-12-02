@@ -1,0 +1,198 @@
+/* The working page of the dialog's phone titles (index.tsx): the page's
+   top and the note over each variant, as on the other variants pages, then
+   the three phone frames of the variant. The frames are counted in pixels,
+   not rem: a frame is a phone's screen whatever the window. */
+
+.page {
+  width: 100%;
+  overflow-x: clip;
+  background: #fff;
+}
+
+.top,
+.tag,
+.phone figcaption {
+  color: #555;
+  font-family: system-ui, sans-serif;
+}
+
+.topTitle,
+.topNote {
+  margin: 0;
+}
+
+.topTitle {
+  color: #000;
+  font-weight: 700;
+}
+
+.topNote {
+  max-width: 70ch;
+}
+
+.topLinks {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.topLinks a,
+.phone figcaption a {
+  color: #0e3477;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tag {
+  display: flex;
+  flex-direction: column;
+  background: #f3f5f9;
+  border-top: 1px solid rgb(0 0 0 / 8%);
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+}
+
+.tag strong {
+  color: #000;
+}
+
+.tag span {
+  max-width: 70ch;
+}
+
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.phone figcaption {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.phone figcaption a {
+  font-weight: 400;
+}
+
+.screen {
+  display: block;
+  border: 0;
+  background: #20201e;
+}
+
+@media screen and (max-width: 640px) {
+  .top {
+    padding: 20rem 16rem;
+    font-size: 13rem;
+    line-height: 1.35;
+  }
+
+  .topTitle {
+    font-size: 20rem;
+  }
+
+  .topNote {
+    margin-top: 6rem;
+  }
+
+  .topLinks {
+    gap: 6rem 16rem;
+    margin-top: 10rem;
+  }
+
+  .tag {
+    gap: 3rem;
+    padding: 14rem 16rem;
+    font-size: 13rem;
+    line-height: 1.35;
+  }
+
+  .tag strong {
+    font-size: 15rem;
+  }
+
+  /* a grid, not a flex column: the column sized each figure by the height
+     its frame has at a frame's default 300 of width (511), and the next
+     frame came over the 664 it took */
+  .frames {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20rem;
+    padding: 16rem 0 28rem;
+  }
+
+  .phone {
+    display: block;
+  }
+
+  .phone figcaption {
+    margin-bottom: 6rem;
+    padding: 0 16rem;
+    font-size: 13rem;
+  }
+
+  /* as wide as the screen: inside, the phone's rem follows the frame */
+  .screen {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 664;
+  }
+}
+
+@media screen and (min-width: 641px) {
+  .top {
+    padding: 34px 48px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .topTitle {
+    font-size: 28px;
+  }
+
+  .topNote {
+    margin-top: 8px;
+  }
+
+  .topLinks {
+    gap: 8px 24px;
+    margin-top: 14px;
+  }
+
+  .tag {
+    gap: 5px;
+    padding: 18px 48px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .tag strong {
+    font-size: 21px;
+  }
+
+  .frames {
+    gap: 28px 32px;
+    padding: 28px 48px 56px;
+  }
+
+  .phone {
+    gap: 8px;
+  }
+
+  .phone figcaption {
+    font-size: 14px;
+  }
+
+  .screen {
+    width: 390px;
+    height: 664px;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 10%);
+  }
+}

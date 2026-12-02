@@ -52,7 +52,11 @@ export default function Values() {
                 "Gândim totul impecabil, ",
                 { br: "inline-block sm:hidden" },
                 "de la început",
-                { br: undefined },
+                // a dash never starts a line (the client's rule of 2026-11-26):
+                // on phones it closes this one; desktops keep it on a line of
+                // its own, as Figma draws it (the client's word, 2026-12-01)
+                { nbsp: "sm:hidden" },
+                { br: "hidden sm:inline" },
                 "—",
                 { br: undefined },
                 "pentru azi, și pentru deceniile",

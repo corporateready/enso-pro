@@ -1,0 +1,12 @@
+/* A frame of the variants page (frame.tsx): the slide's phone picture
+   fills the screen behind the dialog, as the first screen does. */
+
+.frame {
+  position: fixed;
+  inset: 0;
+  background: #20201e;
+}
+
+.slide {
+  object-fit: cover;
+}

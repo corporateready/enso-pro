@@ -106,10 +106,15 @@ export default function OfferModal({ photo, onClose }: OfferModalProps) {
 
         <div className={styles.body}>
           <h2 id="offer-modal-title" className={styles.title}>
-            {/* the phrase breaks only between its parts, in lines of even
-                length ("ȘI O" never hangs at a line's end) */}
-            <span>PRIMEȘTE INSTANT</span> <span>PREZENTAREA PDF</span>{" "}
-            <span>ȘI O OFERTĂ</span> <span>ÎN CÂTEVA MINUTE</span>
+            {/* a desktop breaks the phrase only between its parts, in lines
+                of even length ("ȘI O" never hangs at a line's end); a phone
+                sets it in Figma's three lines, at the breaks marked here */}
+            <span>PRIMEȘTE INSTANT</span>
+            <br className={styles.phoneBreak} /> <span>PREZENTAREA PDF</span>{" "}
+            <span>
+              ȘI O<br className={styles.phoneBreak} /> OFERTĂ
+            </span>{" "}
+            <span>ÎN CÂTEVA MINUTE</span>
           </h2>
 
           <form className={styles.form} onSubmit={handleSubmit}>
